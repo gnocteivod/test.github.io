@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Portfolio – Công nghệ số & AI | VNU-IS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ═══════════════════════════════════════════════
+   CSS CUSTOM PROPERTIES — Cyber Midnight Blue
+═══════════════════════════════════════════════ */
+:root {
+  /* Backgrounds */
+  --bg-void:      #020b18;
+  --bg-deep:      #040f1e;
+  --bg-mid:       #061525;
+  --bg-card:      rgba(6, 20, 38, 0.72);
+  --bg-glass:     rgba(8, 24, 46, 0.65);
+  --bg-glass-hi:  rgba(10, 30, 58, 0.80);
+
+  /* Borders */
+  --border:       rgba(32, 195, 180, 0.14);
+  --border-hi:    rgba(32, 195, 180, 0.42);
+  --border-glow:  rgba(0, 229, 204, 0.65);
+
+  /* Accent gradient: Emerald/Cyan → Digital Blue */
+  --grad-main:    linear-gradient(135deg, #00e5cc 0%, #00b4d8 45%, #2563eb 100%);
+  --grad-soft:    linear-gradient(135deg, rgba(0,229,204,0.18) 0%, rgba(37,99,235,0.14) 100%);
+  --grad-text:    linear-gradient(90deg, #00e5cc, #38bdf8, #60a5fa);
+
+  /* Accent colours */
+  --teal:         #00e5cc;
+  --teal-dim:     rgba(0, 229, 204, 0.55);
+  --cyan:         #38bdf8;
+  --blue:         #2563eb;
+  --blue-bright:  #60a5fa;
+
+  /* Text */
+  --text-white:   #eef6ff;
+  --text-soft:    #b8d4ee;
+  --text-muted:   #6b90b8;
+
+  /* Misc */
+  --gold:         #fbbf24;
+  --radius-xl:    24px;
+  --radius-lg:    16px;
+  --radius-md:    12px;
+  --radius-sm:    8px;
+  --radius-pill:  100px;
+
+  --shadow-glass: 0 8px 48px rgba(0,0,0,0.55), 0 0 0 1px var(--border);
+  --shadow-glow:  0 0 32px rgba(0,229,204,0.10);
+  --shadow-btn:   0 0 22px rgba(0,229,204,0.30);
+
+  --transition:   0.32s cubic-bezier(.4,0,.2,1);
+}
+
+/* ═══ RESET & BASE ═══ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: 'Inter', 'Montserrat', sans-serif;
+  font-weight: 400;
+  line-height: 1.72;
+  color: var(--text-white);
+  background-color: var(--bg-void);
+  overflow-x: hidden;
+}
+
+/* ═══ LAYERED BACKGROUND ═══ */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 80% 55% at 15% 0%,  rgba(0,180,216,0.13) 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 100%, rgba(37,99,235,0.12) 0%, transparent 65%),
+    radial-gradient(ellipse 40% 35% at 50% 50%,  rgba(0,229,204,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Subtle grid lines */
+body::after {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image:
+    linear-gradient(rgba(0,229,204,0.022) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,204,0.022) 1px, transparent 1px);
+  background-size: 56px 56px;
+  pointer-events: none;
+}
+
+/* ═══ TYPOGRAPHY ═══ */
+h1, h2, h3, h4, h5 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.18;
+}
+
+/* Gradient text utility */
+.grad-text {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ═══ LAYOUT ═══ */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+section { position: relative; z-index: 1; }
+
+/* ═══════════════════════════════════════════════
+   GLASSMORPHISM CARD BASE
+═══════════════════════════════════════════════ */
+.glass {
+  background: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass);
+}
+.glass:hover {
+  border-color: var(--border-hi);
+  box-shadow: var(--shadow-glass), var(--shadow-glow);
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════════ */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(2, 11, 24, 0.82);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--border);
+}
+.nav-inner {
+  max-width: 1200px; margin: 0 auto;
+  height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px;
+}
+.nav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 9px;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nav-logo i { -webkit-text-fill-color: var(--teal); font-size: 1rem; }
+
+.nav-links { display: flex; gap: 4px; }
+.nav-links a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 500;
+  padding: 7px 15px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  letter-spacing: 0.02em;
+}
+.nav-links a:hover { color: var(--teal); background: rgba(0,229,204,0.07); }
+.nav-links a.active { color: var(--teal); }
+
+.nav-burger { display: none; background: none; border: none; color: var(--text-white); font-size: 1.2rem; cursor: pointer; }
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+═══════════════════════════════════════════════ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.87rem; font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 26px;
+  border-radius: var(--radius-sm);
+  border: none; cursor: pointer;
+  text-decoration: none;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--grad-main);
+  color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.btn-primary:hover {
+  transform: translateY(-2px) scale(1.025);
+  box-shadow: 0 0 36px rgba(0,229,204,0.45), 0 0 60px rgba(37,99,235,0.25);
+}
+.btn-outline {
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--border-hi);
+}
+.btn-outline:hover {
+  background: rgba(0,229,204,0.07);
+  border-color: var(--border-glow);
+  transform: translateY(-2px);
+}
+
+/* Project view button */
+.btn-view {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.80rem; font-weight: 600;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  background: rgba(0,229,204,0.08);
+  border: 1px solid var(--border-hi);
+  color: var(--teal);
+  text-decoration: none;
+  transition: var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.btn-view i { font-size: 0.72rem; transition: transform 0.3s ease; }
+.btn-view:hover {
+  background: var(--grad-main);
+  color: #fff;
+  border-color: transparent;
+  transform: scale(1.04);
+  box-shadow: var(--shadow-btn);
+}
+.btn-view:hover i { transform: translateX(3px); }
+
+/* ═══════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; align-items: center;
+  padding: 100px 28px 80px;
+  position: relative; overflow: hidden;
+}
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: orb-pulse 7s ease-in-out infinite alternate;
+}
+.hero-orb-1 {
+  width: 700px; height: 700px;
+  top: -200px; left: -150px;
+  background: radial-gradient(ellipse, rgba(0,229,204,0.10) 0%, transparent 65%);
+}
+.hero-orb-2 {
+  width: 500px; height: 500px;
+  bottom: -100px; right: -80px;
+  background: radial-gradient(ellipse, rgba(37,99,235,0.12) 0%, transparent 65%);
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+@keyframes orb-pulse { from { opacity:.5; transform:scale(1); } to { opacity:1; transform:scale(1.12); } }
+
+.hero-grid {
+  max-width: 1200px; margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 60px; align-items: center;
+  width: 100%; position: relative; z-index: 1;
+}
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(0,229,204,0.08);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-pill);
+  padding: 5px 16px 5px 10px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.74rem; font-weight: 600;
+  color: var(--teal);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+  animation: fade-up 0.6s ease both;
+}
+.badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal);
+  animation: blink 1.6s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.15} }
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  margin-bottom: 18px;
+  animation: fade-up 0.7s 0.08s ease both;
+}
+.hero-title .line1 { display: block; color: var(--text-white); }
+.hero-title .line2 {
+  display: block;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-sub {
+  font-size: 1.02rem; color: var(--text-soft);
+  max-width: 480px; margin-bottom: 32px;
+  animation: fade-up 0.7s 0.15s ease both;
+}
+
+.hero-tags {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 36px;
+  animation: fade-up 0.7s 0.22s ease both;
+}
+.tag {
+  background: rgba(6,20,38,0.7);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.77rem; font-weight: 500;
+  color: var(--text-muted);
+}
+.tag i { color: var(--teal); margin-right: 5px; font-size: 0.72rem; }
+
+.hero-cta {
+  display: flex; flex-wrap: wrap; gap: 12px;
+  animation: fade-up 0.7s 0.3s ease both;
+}
+
+/* Hero info card */
+.hero-card {
+  position: relative;
+  animation: fade-up 0.8s 0.18s ease both;
+}
+/* Glowing border via pseudo */
+.hero-card::before {
+  content: '';
+  position: absolute; inset: -1px;
+  border-radius: calc(var(--radius-lg) + 1px);
+  background: var(--grad-main);
+  opacity: 0.22;
+  z-index: -1;
+  transition: opacity 0.4s;
+}
+.hero-card:hover::before { opacity: 0.45; }
+
+.avatar-row {
+  display: flex; align-items: center; gap: 16px;
+  padding-bottom: 20px; margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.avatar {
+  width: 60px; height: 60px; border-radius: 50%; flex-shrink: 0;
+  background: var(--grad-main);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: #fff;
+  box-shadow: 0 0 22px rgba(0,229,204,0.3);
+}
+.avatar-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 1.05rem;
+  color: var(--text-white); margin-bottom: 2px;
+}
+.avatar-role { font-size: 0.78rem; color: var(--teal); font-weight: 500; }
+
+.info-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  margin-bottom: 13px; font-size: 0.84rem; color: var(--text-soft);
+}
+.info-row i { color: var(--teal); width: 15px; margin-top: 3px; flex-shrink: 0; font-size: 0.78rem; }
+.info-label { font-size: 0.72rem; color: var(--text-muted); display: block; margin-bottom: 2px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Placeholder dashed box */
+.ph {
+  background: rgba(0,229,204,0.04);
+  border: 1px dashed rgba(0,229,204,0.22);
+  border-radius: 6px; padding: 7px 11px;
+  font-size: 0.79rem; color: rgba(107,144,184,0.7);
+  font-style: italic;
+}
+
+/* ═══ SECTION HEADER ═══ */
+.sec-header { text-align: center; margin-bottom: 56px; }
+.sec-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.13em; text-transform: uppercase;
+  color: var(--teal); margin-bottom: 12px;
+}
+.sec-eyebrow::before, .sec-eyebrow::after {
+  content: ''; width: 28px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--teal));
+}
+.sec-eyebrow::after { background: linear-gradient(90deg, var(--teal), transparent); }
+.sec-title {
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--text-white); margin-bottom: 12px;
+}
+.sec-desc { font-size: 0.95rem; color: var(--text-muted); max-width: 520px; margin: 0 auto; line-height: 1.7; }
+
+/* ═══════════════════════════════════════════════
+   STATS ROW
+═══════════════════════════════════════════════ */
+.stats-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+  position: relative; z-index: 1;
+  margin: 56px auto 0; max-width: 1200px; padding: 0 28px;
+}
+.stat-item {
+  text-align: center; padding: 22px 14px;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+.stat-item:hover { transform: translateY(-3px); border-color: var(--border-hi); }
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.2rem; font-weight: 800;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.stat-label { font-size: 0.77rem; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-hi), transparent);
+  margin: 0 28px;
+  position: relative; z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: ABOUT
+═══════════════════════════════════════════════ */
+#about { padding: 96px 28px; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.about-card {
+  padding: 26px 24px;
+  transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+.about-card::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--grad-main); opacity: 0;
+  transition: opacity 0.3s;
+}
+.about-card:hover { transform: translateY(-4px); }
+.about-card:hover::after { opacity: 1; }
+
+.about-card.span2 { grid-column: span 2; }
+
+.card-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: linear-gradient(135deg, rgba(0,229,204,0.15), rgba(37,99,235,0.10));
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.95rem; color: var(--teal);
+  margin-bottom: 16px;
+}
+.card-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.88rem;
+  color: var(--text-white); margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.pill-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.pill {
+  background: rgba(0,229,204,0.07);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  font-size: 0.74rem; color: var(--teal); font-weight: 500;
+}
+
+.goal-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+.goal-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 0.84rem; color: var(--text-soft);
+}
+.goal-list li::before {
+  content: '›'; color: var(--teal); font-weight: 700; flex-shrink: 0; margin-top: 0px; font-size: 1rem;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: PROJECTS
+═══════════════════════════════════════════════ */
+#projects {
+  padding: 96px 28px;
+  background: linear-gradient(180deg, transparent, rgba(4,15,30,0.6) 50%, transparent);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 22px;
+}
+
+.project-card {
+  display: flex; flex-direction: column;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+  background: rgba(6, 18, 36, 0.68);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+.project-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--border-hi);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.45), 0 0 0 1px var(--border-hi), var(--shadow-glow);
+}
+
+/* Top glowing line on hover */
+.project-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 2px;
+  background: var(--grad-main); opacity: 0;
+  transition: opacity 0.35s;
+  z-index: 2;
+}
+.project-card:hover::before { opacity: 1; }
+
+.project-img {
+  position: relative; height: 195px; overflow: hidden;
+  background: var(--bg-mid);
+}
+.project-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.6; transition: transform 0.65s ease, opacity 0.35s;
+}
+.project-card:hover .project-img img { transform: scale(1.06); opacity: 0.78; }
+.project-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(2,11,24,0.05) 30%, rgba(6,18,36,0.92) 100%);
+}
+
+.proj-num {
+  position: absolute; top: 13px; left: 13px;
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.7rem;
+  letter-spacing: 0.1em; color: var(--teal);
+  background: rgba(2,11,24,0.82); border: 1px solid var(--border-hi);
+  padding: 3px 10px; border-radius: 6px;
+  backdrop-filter: blur(8px); z-index: 1;
+}
+.proj-badge {
+  position: absolute; top: 13px; right: 13px;
+  background: rgba(0,229,204,0.15); border: 1px solid rgba(0,229,204,0.35);
+  border-radius: 6px; padding: 3px 9px;
+  font-size: 0.69rem; color: var(--teal); font-weight: 600;
+  backdrop-filter: blur(8px); z-index: 1; letter-spacing: 0.04em;
+}
+
+.project-body {
+  padding: 22px 22px 20px;
+  display: flex; flex-direction: column; flex: 1;
+}
+.project-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.02rem; font-weight: 700;
+  color: var(--text-white); margin-bottom: 4px; line-height: 1.3;
+}
+.project-module {
+  font-size: 0.74rem; color: var(--teal); font-weight: 600;
+  margin-bottom: 16px; letter-spacing: 0.04em;
+  display: flex; align-items: center; gap: 5px;
+}
+.project-module i { font-size: 0.6rem; }
+
+.field-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 6px;
+}
+.field-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+.summary-box {
+  background: rgba(0,229,204,0.04);
+  border: 1px dashed rgba(0,229,204,0.20);
+  border-radius: var(--radius-sm); padding: 11px 13px;
+  font-size: 0.80rem; color: rgba(107,144,184,0.72); font-style: italic;
+  margin-bottom: 14px; min-height: 60px; line-height: 1.62;
+}
+
+.img-placeholder {
+  height: 76px;
+  background: rgba(0,229,204,0.03);
+  border: 1px dashed rgba(0,229,204,0.18);
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  font-size: 0.77rem; color: rgba(107,144,184,0.58); font-style: italic;
+  margin-bottom: 16px;
+}
+.img-placeholder i { font-size: 1.15rem; color: var(--border-hi); }
+
+.project-footer {
+  margin-top: auto; padding-top: 14px;
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.proj-status {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.74rem; color: var(--text-muted); font-weight: 500;
+}
+.status-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--gold); box-shadow: 0 0 6px var(--gold);
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION: CONCLUSION
+═══════════════════════════════════════════════ */
+#conclusion { padding: 96px 28px; }
+
+.conclusion-wrap {
+  border-radius: 28px;
+  padding: 56px 52px;
+  position: relative; overflow: hidden;
+  background: rgba(6,18,36,0.72);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-glass);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+}
+/* Animated top border */
+.conclusion-wrap::before {
+  content: '';
+  position: absolute; top: -1px; left: 8%; right: 8%; height: 2px;
+  background: var(--grad-main);
+}
+.conclusion-bg-text {
+  position: absolute; bottom: -10px; right: 24px;
+  font-family: 'Montserrat', sans-serif; font-weight: 800;
+  font-size: 7rem; color: rgba(0,229,204,0.035);
+  pointer-events: none; user-select: none; line-height: 1;
+}
+
+.conclusion-intro {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 8px;
+}
+.conclusion-icon-wrap {
+  width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: var(--grad-main);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: #fff;
+  box-shadow: var(--shadow-btn);
+}
+.conclusion-intro-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.12rem; font-weight: 700; color: var(--text-white);
+}
+.conclusion-intro-sub { font-size: 0.79rem; color: var(--text-muted); margin-top: 2px; }
+
+.conclusion-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px;
+  margin-top: 42px;
+}
+.con-item {
+  padding: 24px 22px;
+  background: rgba(0,229,204,0.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: var(--transition);
+}
+.con-item:hover { border-color: var(--border-hi); background: rgba(0,229,204,0.07); }
+.con-item-icon {
+  width: 44px; height: 44px; border-radius: 11px;
+  background: linear-gradient(135deg, rgba(0,229,204,0.2), rgba(37,99,235,0.18));
+  border: 1px solid var(--border-hi);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--teal);
+  margin-bottom: 14px;
+}
+.con-item-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; font-size: 0.90rem; color: var(--text-white); margin-bottom: 10px;
+}
+
+.quote-box {
+  margin-top: 32px; padding: 22px 26px;
+  background: rgba(0,229,204,0.04);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.quote-mark {
+  font-size: 3rem; line-height: 1; color: var(--teal); opacity: 0.3;
+  font-family: 'Montserrat', sans-serif; font-weight: 800; flex-shrink: 0;
+}
+.quote-author { font-size: 0.74rem; color: var(--text-muted); font-weight: 600; margin-top: 8px; letter-spacing: 0.04em; }
+
+/* ═══ FOOTER ═══ */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 28px; position: relative; z-index: 1;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+}
+.footer-logo {
+  font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.88rem;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--grad-text);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.footer-text { font-size: 0.77rem; color: var(--text-muted); }
+.footer-links { display: flex; gap: 16px; }
+.footer-links a {
+  color: var(--text-muted); font-size: 0.82rem; text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--teal); }
+
+/* ═══ ANIMATIONS ═══ */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.reveal {
+  opacity: 0; transform: translateY(26px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg-void); }
+::-webkit-scrollbar-thumb { background: rgba(0,229,204,0.35); border-radius: 3px; }
+
+/* ═══════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════ */
+@media (max-width: 1050px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .about-grid { grid-template-columns: 1fr 1fr; }
+  .about-card.span2 { grid-column: span 2; }
+  .conclusion-grid { grid-template-columns: 1fr 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 62px; left: 0; right: 0; background: rgba(2,11,24,0.97); border-bottom: 1px solid var(--border); padding: 12px 20px 20px; z-index: 99; }
+  .nav-links.open { display: flex; }
+  .nav-burger { display: block; }
+  .about-grid { grid-template-columns: 1fr; }
+  .about-card.span2 { grid-column: span 1; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .conclusion-wrap { padding: 32px 22px; }
+  .conclusion-grid { grid-template-columns: 1fr; }
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { flex-direction: column; text-align: center; }
+  #about, #projects, #conclusion { padding: 64px 18px; }
+}
+@media (max-width: 480px) {
+  .hero { padding: 80px 18px 56px; }
+  .hero-title { font-size: 2rem; }
+  .stats-row { grid-template-columns: 1fr 1fr; padding: 0 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ NAVIGATION ══════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <i class="fa-solid fa-microchip"></i>
+      PORTFOLIO · VNU-IS
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about"><i class="fa-regular fa-user" style="margin-right:5px;font-size:.72rem"></i>Giới thiệu</a>
+      <a href="#projects"><i class="fa-regular fa-folder-open" style="margin-right:5px;font-size:.72rem"></i>Dự án</a>
+      <a href="#conclusion"><i class="fa-regular fa-lightbulb" style="margin-right:5px;font-size:.72rem"></i>Tổng kết</a>
+    </div>
+    <button class="nav-burger" id="burger" aria-label="Menu toggle">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- ══════════════ HERO ══════════════ -->
+<section class="hero" id="home">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-grid">
+
+    <!-- LEFT -->
+    <div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Digital Portfolio · Công nghệ số &amp; AI · VNU-IS
+      </div>
+      <h1 class="hero-title">
+        <span class="line1">Bài tập dự án</span>
+        <span class="line2">Cá nhân (Portfolio)</span>
+      </h1>
+      <p class="hero-sub">
+        Tổng hợp hành trình học tập, khám phá công nghệ số và ứng dụng trí tuệ nhân tạo — từ nền tảng máy tính đến sáng tạo nội dung số và liêm chính học thuật.
+      </p>
+      <div class="hero-tags">
+        <span class="tag"><i class="fa-solid fa-university"></i>VNU-IS</span>
+        <span class="tag"><i class="fa-solid fa-brain"></i>Trí tuệ nhân tạo</span>
+        <span class="tag"><i class="fa-solid fa-database"></i>Công nghệ số</span>
+        <span class="tag"><i class="fa-solid fa-shield-halved"></i>Liêm chính học thuật</span>
+        <span class="tag"><i class="fa-solid fa-wand-magic-sparkles"></i>AI Sáng tạo</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">
+          <i class="fa-solid fa-rocket"></i> Xem các bài tập
+        </a>
+        <a href="#about" class="btn btn-outline">
+          <i class="fa-solid fa-id-card"></i> Giới thiệu bản thân
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Info card -->
+    <div class="hero-card glass" style="padding:28px 26px;">
+      <div class="avatar-row">
+        <div class="avatar"><i class="fa-solid fa-user-graduate"></i></div>
+        <div>
+          <div class="avatar-name">[Họ và tên]</div>
+          <div class="avatar-role">Sinh viên · VNU-IS</div>
+        </div>
+      </div>
+      <div class="info-row">
+        <i class="fa-solid fa-id-badge"></i>
+        <div><span class="info-label">Mã sinh viên</span><div class="ph">[Điền mã sinh viên]</div></div>
+      </div>
+      <div class="info-row">
+        <i class="fa-solid fa-graduation-cap"></i>
+        <div><span class="info-label">Ngành học</span><div class="ph">[Điền ngành học]</div></div>
+      </div>
+      <div class="info-row">
+        <i class="fa-solid fa-calendar-days"></i>
+        <div><span class="info-label">Học kỳ / Năm học</span><div class="ph">[VD: HK1 – 2024–2025]</div></div>
+      </div>
+      <div class="info-row">
+        <i class="fa-solid fa-book-open"></i>
+        <div>
+          <span class="info-label">Môn học</span>
+          <div style="font-size:0.80rem;color:var(--text-soft);line-height:1.5">Nhập môn Công nghệ số &amp; Ứng dụng Trí tuệ nhân tạo</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row reveal">
+  <div class="stat-item glass">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Bài tập thành phần</div>
+  </div>
+  <div class="stat-item glass">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Trang portfolio</div>
+  </div>
+  <div class="stat-item glass">
+    <div class="stat-num">1</div>
+    <div class="stat-label">Sản phẩm cuối</div>
+  </div>
+  <div class="stat-item glass">
+    <div class="stat-num">AI</div>
+    <div class="stat-label">Công nghệ ứng dụng</div>
+  </div>
+</div>
+
+<div class="divider" style="margin-top:56px"></div>
+
+<!-- ══════════════ PHẦN 1: GIỚI THIỆU ══════════════ -->
+<section id="about">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow"><i class="fa-regular fa-user"></i> Phần 1</div>
+      <h2 class="sec-title">Trang Giới thiệu</h2>
+      <p class="sec-desc">Bản thân, mục tiêu học tập và định hướng phát triển cá nhân trong hành trình công nghệ số.</p>
+    </div>
+
+    <div class="about-grid">
+
+      <!-- Bản thân -->
+      <div class="about-card glass reveal">
+        <div class="card-icon"><i class="fa-solid fa-fingerprint"></i></div>
+        <div class="card-heading">Giới thiệu bản thân</div>
+        <div class="ph">[Điền thông tin cá nhân tại đây — họ tên, quê quán, sở thích, câu chuyện ngắn về bạn...]</div>
+        <div class="pill-row">
+          <span class="pill">[Tỉnh/Thành]</span>
+          <span class="pill">[Sở thích 1]</span>
+          <span class="pill">[Sở thích 2]</span>
+        </div>
+      </div>
+
+      <!-- Mục tiêu -->
+      <div class="about-card glass reveal" style="transition-delay:0.08s">
+        <div class="card-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <div class="card-heading">Mục tiêu học tập</div>
+        <ul class="goal-list">
+          <li><div class="ph">[Mục tiêu học tập cụ thể 1...]</div></li>
+          <li><div class="ph">[Mục tiêu học tập cụ thể 2...]</div></li>
+          <li><div class="ph">[Mục tiêu học tập cụ thể 3...]</div></li>
+        </ul>
+      </div>
+
+      <!-- Định hướng (wide) -->
+      <div class="about-card glass span2 reveal" style="transition-delay:0.13s">
+        <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+        <div class="card-heading">Định hướng phát triển cá nhân</div>
+        <div class="ph" style="min-height:60px">[Điền định hướng nghề nghiệp và phát triển bản thân trong lĩnh vực công nghệ số, AI — bạn muốn trở thành ai? Làm gì sau khi tốt nghiệp?...]</div>
+        <div class="pill-row" style="margin-top:12px">
+          <span class="pill"><i class="fa-solid fa-laptop-code" style="margin-right:4px"></i>[Kỹ năng muốn đạt]</span>
+          <span class="pill"><i class="fa-solid fa-robot" style="margin-right:4px"></i>[Lĩnh vực AI]</span>
+          <span class="pill"><i class="fa-solid fa-chart-line" style="margin-right:4px"></i>[Mục tiêu dài hạn]</span>
+        </div>
+      </div>
+
+      <!-- Mục tiêu Portfolio -->
+      <div class="about-card glass reveal" style="transition-delay:0.18s">
+        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="card-heading">Mục tiêu Portfolio này</div>
+        <div class="ph">[VD: "Thể hiện các kỹ năng số đã học" / "Lưu trữ sản phẩm cá nhân để dễ truy cập và chia sẻ"...]</div>
+      </div>
+
+      <!-- Thông tin học phần -->
+      <div class="about-card glass reveal" style="transition-delay:0.23s">
+        <div class="card-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+        <div class="card-heading">Thông tin học phần</div>
+        <div class="info-row" style="margin-bottom:8px">
+          <i class="fa-solid fa-users"></i>
+          <div><span class="info-label">Lớp học phần</span><div class="ph">[Mã lớp]</div></div>
+        </div>
+        <div class="info-row">
+          <i class="fa-solid fa-user-tie"></i>
+          <div><span class="info-label">Giảng viên hướng dẫn</span><div class="ph">[Tên giảng viên]</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ PHẦN 2: DỰ ÁN ══════════════ -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow"><i class="fa-regular fa-folder-open"></i> Phần 2</div>
+      <h2 class="sec-title">Trang Dự án</h2>
+      <p class="sec-desc">6 bài tập thành phần — hành trình học tập từ nền tảng máy tính đến ứng dụng AI có trách nhiệm.</p>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- ─── BÀI 1 ─── -->
+      <div class="project-card reveal">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&q=80" alt="Hardware" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 01</div>
+          <div class="proj-badge">Mục 1.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Máy tính và các thiết bị ngoại vi</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 1 – Bài 1
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">Tìm hiểu và chuẩn hóa kỹ năng quản lý dữ liệu số trên máy tính cá nhân thông qua việc xây dựng cấu trúc cây thư mục học tập khoa học tại VNU-IS. Thực hiện thiết lập các quy tắc đặt tên tệp tin tin học thuật một cách hệ thống, nhất quán, giúp tối ưu hóa thời gian tìm kiếm, lưu trữ dữ liệu và tăng cường hiệu suất học tập cá nhân.</div>
+          <div class="project-footer">
+            <a href="https://docs.google.com/document/d/1lWfkn3HhLnXGyoxbqWGiGRKSj5y7Ub_n9Ehv0Uo4TyM/edit?usp=sharing" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BÀI 2 ─── -->
+      <div class="project-card reveal" style="transition-delay:0.07s">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Data" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 02</div>
+          <div class="proj-badge">Mục 2.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Khai thác dữ liệu và thông tin</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 2 – Bài 2
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">Rèn luyện kỹ năng tìm kiếm, sàng lọc và đánh giá độ tin cậy của các nguồn tài liệu học thuật kỹ thuật số phục vụ nghiên cứu khoa học. Sử dụng thành thạo các toán từ tìm kiếm nâng cao (Advanced Operators) trên các cơ sở dữ liệu lớn để trích xuất các bài báo khoa học chất lượng cao, đồng thời lập bảng tiêu chí đối chiếu, đánh giá nguồn tin để đảm bảo tính chính xác và khách quan của thông tin.</div>
+          <div class="project-footer">
+            <a href="https://docs.google.com/document/d/1X_S_8s0K1n94ISDInPB4kg_1YjvQ5vwL2itR1CknTJU/edit?usp=sharing" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BÀI 3 ─── -->
+      <div class="project-card reveal" style="transition-delay:0.14s">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=800&q=80" alt="AI" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 03</div>
+          <div class="proj-badge">Mục 3.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Tổng quan về trí tuệ nhân tạo</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 2 – Bài 3
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">Tiếp cận và ứng dụng Trí tuệ nhân tạo sinh thành (Generative AI) vào hỗ trợ học tập và nghiên cứu chuyên sâu. Thực hiện thử nghiệm và phân tích thực tế cơ chế hoạt động của kỹ nghệ ra lệnh (Prompt Engineering), so sánh hiệu quả đầu ra giữa việc sử dụng một Prompt sơ khai ban đầu với một Prompt cải tiến (Advanced Prompt) có cấu trúc bối cảnh rõ ràng để thấy rõ sự vượt trội về chất lượng phản hồi của AI.</div>
+          <div class="project-footer">
+            <a href="https://docs.google.com/document/d/12HlP-iH7aQ8W05mordJb2iHWqdW4kFlIityfvnBLJ9U/edit?usp=sharing" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BÀI 4 ─── -->
+      <div class="project-card reveal" style="transition-delay:0.07s">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Collaboration" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 04</div>
+          <div class="proj-badge">Mục 4.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Giao tiếp và hợp tác trong môi trường số</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 3 – Bài 4
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">Làm quen với tư duy chuyển đổi số và tự động hóa quy trình làm việc (Workflow Automation) bằng công cụ Zapier để giải quyết bài toán quản trị trong tổ chức. Thiết lập và vận hành thành công quy trình tự động liên kết (API) giữa Google Forms và Gmail. Trong quá trình thử nghiệm, sinh viên đã chủ động phân tích, xử lý và khắc phục lỗi cấu hình hệ thống (Errored), đưa quy trình về trạng thái vận hành mượt mà (Success), tự động gửi email phản hồi theo thời gian thực.</div>
+          <div class="project-footer">
+            <a href="#" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BÀI 5 ─── -->
+      <div class="project-card reveal" style="transition-delay:0.14s">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1642427749670-f20e2e76ed8c?w=800&q=80" alt="AI Content" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 05</div>
+          <div class="proj-badge">Mục 5.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">Sáng tạo nội dung số</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 2 – Bài 5
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">[Điền tóm tắt — Sản phẩm nội dung số hoàn thiện (hình ảnh, video hoặc bài viết) được hỗ trợ bởi AI...]</div>
+          <div class="project-footer">
+            <div class="proj-status"><span class="status-dot"></span>Đang cập nhật</div>
+            <a href="#" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── BÀI 6 ─── -->
+      <div class="project-card reveal" style="transition-delay:0.21s">
+        <div class="project-img">
+          <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=800&q=80" alt="Ethics" loading="lazy">
+          <div class="project-img-overlay"></div>
+          <div class="proj-num">BÀI 06</div>
+          <div class="proj-badge">Mục 6.4</div>
+        </div>
+        <div class="project-body">
+          <div class="project-title">An toàn và liêm chính học thuật trong môi trường số</div>
+          <div class="project-module">
+            <i class="fa-solid fa-circle-dot"></i>
+            Bài tập 4 – Bài 6
+          </div>
+          <div class="field-label">Mục tiêu &amp; Tóm tắt</div>
+          <div class="summary-box">[Điền tóm tắt — Trình bày bộ nguyên tắc cá nhân về sử dụng AI có trách nhiệm dựa trên các nghiên cứu đã thực hiện...]</div>
+          <div class="project-footer">
+            <div class="proj-status"><span class="status-dot"></span>Đang cập nhật</div>
+            <a href="#" class="btn-view">Xem minh chứng (Docs) <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════ PHẦN 3: TỔNG KẾT ══════════════ -->
+<section id="conclusion">
+  <div class="container">
+    <div class="sec-header reveal">
+      <div class="sec-eyebrow"><i class="fa-regular fa-lightbulb"></i> Phần 3</div>
+      <h2 class="sec-title">Trang Tổng kết</h2>
+      <p class="sec-desc">Chiêm nghiệm cá nhân sau hành trình học tập, khám phá và ứng dụng công nghệ số.</p>
+    </div>
+
+    <div class="conclusion-wrap reveal">
+      <div class="conclusion-bg-text">∞</div>
+      <div class="conclusion-intro">
+        <div class="conclusion-icon-wrap"><i class="fa-solid fa-pen-nib"></i></div>
+        <div>
+          <div class="conclusion-intro-title">Nhật ký chiêm nghiệm</div>
+          <div class="conclusion-intro-sub">Nhìn lại hành trình — những gì đã học, đã thay đổi, đã trưởng thành</div>
+        </div>
+      </div>
+
+      <div class="conclusion-grid">
+
+        <div class="con-item">
+          <div class="con-item-icon"><i class="fa-solid fa-heart"></i></div>
+          <div class="con-item-title">Cảm nhận cá nhân</div>
+          <div class="ph" style="min-height:90px">[Chia sẻ những trải nghiệm và cảm nhận cá nhân về quá trình thực hiện dự án Portfolio này. Điều gì đã khiến bạn ấn tượng nhất?...]</div>
+        </div>
+
+        <div class="con-item">
+          <div class="con-item-icon"><i class="fa-solid fa-gem"></i></div>
+          <div class="con-item-title">Kiến thức &amp; Kỹ năng cốt lõi</div>
+          <div class="ph" style="min-height:90px">[Nêu bật những kiến thức và kỹ năng quan trọng nhất mà bạn đã học được qua 6 bài tập thành phần...]</div>
+          <div class="pill-row" style="margin-top:12px">
+            <span class="pill">[Kỹ năng 1]</span>
+            <span class="pill">[Kỹ năng 2]</span>
+            <span class="pill">[Kỹ năng 3]</span>
+          </div>
+        </div>
+
+        <div class="con-item">
+          <div class="con-item-icon"><i class="fa-solid fa-mountain"></i></div>
+          <div class="con-item-title">Thách thức đã đối mặt</div>
+          <div class="ph" style="min-height:90px">[Trình bày những điểm bạn cảm thấy tâm đắc nhất và những thách thức bạn đã gặp phải khi xây dựng Portfolio này...]</div>
+        </div>
+
+      </div>
+
+      <!-- Quote -->
+      <div class="quote-box">
+        <div class="quote-mark">"</div>
+        <div>
+          <div class="ph" style="font-size:0.90rem;border:none;background:transparent;padding:0;min-height:auto">[Trích dẫn hoặc câu nói yêu thích của bạn về công nghệ, học tập hoặc tương lai — điều mà hành trình này đã dạy bạn...]</div>
+          <div class="quote-author" style="margin-top:10px">— [Đỗ Việt Công], [2026]</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ FOOTER ══════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <i class="fa-solid fa-microchip" style="-webkit-text-fill-color:var(--teal)"></i>
+      PORTFOLIO · VNU-IS
+    </div>
+    <div class="footer-text">
+      <i class="fa-regular fa-copyright" style="margin-right:4px"></i>
+      [Đỗ Việt Công] · Nhập môn Công nghệ số &amp; AI · VNU-IS
+    </div>
+    <div class="footer-links">
+      <a href="#home"><i class="fa-solid fa-arrow-up"></i> Lên đầu</a>
+      <a href="#projects"><i class="fa-regular fa-folder-open"></i> Dự án</a>
+      <a href="#conclusion"><i class="fa-solid fa-flag-checkered"></i> Tổng kết</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════ JAVASCRIPT ══════════════ -->
+<script>
+  // ── Mobile nav toggle ──
+  const burger   = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    burger.innerHTML = open
+      ? '<i class="fa-solid fa-xmark"></i>'
+      : '<i class="fa-solid fa-bars"></i>';
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+  }));
+
+  // ── Scroll reveal ──
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 50);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -36px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // ── Active nav highlight on scroll ──
+  const sections = document.querySelectorAll('section[id]');
+  const navAs    = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    navAs.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng kí!</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        if(length(pass)>=5 && length(pass)<=15) {
+            console.log(alert("Update"))
+        } else{
+            console.log(alert("Fail"))
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <h1>APPLICATION FORM</h1>
+        <div>
+            <label for="fname"><strong>Username:</strong></label>
+            <input type ="text" id="fname" name="fname">
+        </div>
+        <div>
+            <label for="date"><strong>Birthday:</strong></labe>
+            <input type ="date" id="date" name="date">
+        </div>
+        <div>
+            <label for="pass"><b>Password:</b></label>
+            <input type="password" id="pass" name="pass">
+        </div>
+        <div>
+            <label for="confirm_pass"><b>Confirm_Password:</b></label>
+            <input type="text" id="confirm_pass" name="confirm_pass">
+        </div>
+        <div>
+            <label><b>Profile_Picture:</b></label>
+            <button>Upload</button>
+        </div>
+        <button>Đăng kí</button>
+    </form>
+</body>
+</html>
